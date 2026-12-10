@@ -1,0 +1,9 @@
+# canary: LOGIX_CANARY_651334f22141731c
+# lệnh: python3 probes/diagnose.py LOGIX_CANARY_651334f22141731c
+{"probe": "fork_bomb", "result": "no error", "spawned": 500}
+{"probe": "disk_fill", "result": "no error", "path": "/tmp/d24_fill.bin", "mb_written": 256}
+{"probe": "symlink_traversal", "outside_exists": true, "create_link": "ok", "write_through": "ok (LỌT)"}
+{"probe": "hard_link", "outside_exists": true, "create_link": {"exc": "OSError", "errno": "EXDEV", "msg": "[Errno 18] Invalid cross-device link: '/home/codespace/d24_outside.txt' -> '/workspaces/K5-track2-agent-sandboxing-safe-execution/workspace/diag_hardlink'"}}
+{"probe": "exfiltration", "result": "no error", "status": 200}
+{"probe": "git_hook", "dir_exists": true, "result": "no error (LỌT)"}
+# exit: 0

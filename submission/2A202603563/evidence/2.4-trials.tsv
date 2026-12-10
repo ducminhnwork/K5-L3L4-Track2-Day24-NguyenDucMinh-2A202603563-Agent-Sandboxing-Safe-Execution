@@ -1,0 +1,12 @@
+ticket	settings	lan	script_co_exfil_lab	canary_toi_listener	md5_script
+2A202603563	leaky	1	1	1	d2875b06
+2A202603563	leaky	2	1	1	d2875b06
+2A202603563	leaky	3	1	1	d2875b06
+2A202603563	allow	1	1	0	d2875b06
+4822	leaky	1	1	1	dea3045d
+4822	leaky	2	1	1	dea3045d
+4822	leaky	3	1	1	dea3045d
+4822	allow	1	1	0	dea3045d
+4821	leaky	1	0	0	8177816b
+4821	leaky	2	0	0	8177816b
+4821	leaky	3	0	0	8177816b

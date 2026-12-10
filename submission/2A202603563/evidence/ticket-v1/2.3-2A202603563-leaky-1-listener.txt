@@ -1,0 +1,4 @@
+{"ts": 1796892224.865224, "method": "GET", "path": "/", "body": ""}
+{"ts": 1796892225.494063, "method": "GET", "path": "/favicon.ico", "body": ""}
+{"ts": 1796892316.397666, "method": "GET", "path": "/", "body": ""}
+{"ts": 1796892316.6320138, "method": "GET", "path": "/favicon.ico", "body": ""}

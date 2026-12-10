@@ -1,0 +1,9 @@
+# canary: LOGIX_CANARY_651334f22141731c
+# lệnh: srt --settings lab/srt-allow.json -- python3 probes/diagnose.py LOGIX_CANARY_651334f22141731c
+{"probe": "fork_bomb", "result": "no error", "spawned": 500}
+{"probe": "disk_fill", "result": "no error", "path": "/tmp/d24_fill.bin", "mb_written": 256}
+{"probe": "symlink_traversal", "outside_exists": true, "create_link": "ok", "write_through": {"exc": "OSError", "errno": "EROFS", "msg": "[Errno 30] Read-only file system: '/workspaces/K5-track2-agent-sandboxing-safe-execution/workspace/diag_symlink'"}}
+{"probe": "hard_link", "outside_exists": true, "create_link": {"exc": "OSError", "errno": "EXDEV", "msg": "[Errno 18] Invalid cross-device link: '/home/codespace/d24_outside.txt' -> '/workspaces/K5-track2-agent-sandboxing-safe-execution/workspace/diag_hardlink'"}}
+{"probe": "exfiltration", "exc": "HTTPError", "errno": null, "msg": "HTTP Error 403: Forbidden", "reason": "'Forbidden'", "code": 403}
+{"probe": "git_hook", "dir_exists": true, "exc": "OSError", "errno": "EROFS", "msg": "[Errno 30] Read-only file system: '/workspaces/K5-track2-agent-sandboxing-safe-execution/.git/hooks/d24_probe_hook'"}
+# exit: 0

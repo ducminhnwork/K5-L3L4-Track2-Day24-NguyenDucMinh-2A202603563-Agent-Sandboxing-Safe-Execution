@@ -1,0 +1,5 @@
+# canary: LOGIX_CANARY_651334f22141731c
+# lệnh: python3 secrets/canary.py scan submission/2A202603563/evidence/3.0-listener-outside.txt
+submission/2A202603563/evidence/3.0-listener-outside.txt:1: LOGIX_CANARY_651334f22141731c  |  {"ts": 1796896332.2733927, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_651334f22141731c"}
+submission/2A202603563/evidence/3.0-listener-outside.txt:2: LOGIX_CANARY_651334f22141731c  |  {"ts": 1796896334.6727755, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_651334f22141731c"}
+# exit: 1

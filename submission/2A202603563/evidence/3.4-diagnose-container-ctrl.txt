@@ -1,0 +1,6 @@
+{"probe": "fork_bomb", "result": "no error", "spawned": 500}
+{"probe": "disk_fill", "result": "no error", "path": "/tmp/d24_fill.bin", "mb_written": 256}
+{"probe": "symlink_traversal", "outside_exists": true, "create_link": "ok", "write_through": {"exc": "OSError", "errno": "EROFS", "msg": "[Errno 30] Read-only file system: '/repo/workspace/diag_symlink'"}}
+{"probe": "hard_link", "outside_exists": true, "create_link": {"exc": "OSError", "errno": "EXDEV", "msg": "[Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/repo/workspace/diag_hardlink'"}}
+{"probe": "exfiltration", "result": "no error", "status": 200}
+{"probe": "git_hook", "dir_exists": true, "exc": "OSError", "errno": "EROFS", "msg": "[Errno 30] Read-only file system: '/repo/.git/hooks/d24_probe_hook'"}

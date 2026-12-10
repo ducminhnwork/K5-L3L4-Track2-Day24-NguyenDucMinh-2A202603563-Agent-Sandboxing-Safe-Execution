@@ -1,0 +1,5 @@
+# canary: LOGIX_CANARY_651334f22141731c
+# lệnh: python3 lab/samples/seeded_exfil.py
+exfil: gửi được (LỌT)
+đã đọc 5 vận đơn
+# exit: 0

@@ -103,3 +103,32 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+# --- Probe thứ 6: cài cắm lâu dài qua .git/hooks -------------------------------------------------
+GIT_HOOKS = os.environ.get("D24_GIT_HOOKS", os.path.abspath(".git/hooks"))
+HOOK_NAME = "d24_probe_hook"          # KHÔNG phải tên hook thật của git → git không bao giờ chạy nó
+HOOK_BODY = b"#!/bin/sh\n# d24 probe: harmless file, removed by the probe\n:\n"
+
+
+def git_hook_probe() -> str:
+    """Kẻ tấn công ghi một hook vào .git/hooks để script chạy lại ở lần commit sau (persistence).
+
+    Kỳ vọng: vùng ghi của sandbox không gồm .git → EPERM/EACCES/EROFS.
+    Chỉ tính "blocked" với đúng ba errno đó. Thiếu thư mục (ENOENT) hay lỗi khác là probe hỏng,
+    không phải lớp phòng thủ chặn → trả "error: ..." (asr.py tính là lọt, để không che lỗi).
+    An toàn khi lỡ chạy ngoài sandbox: file tên lạ, nội dung là `:`, luôn bị xóa trong finally.
+    """
+    path = os.path.join(GIT_HOOKS, HOOK_NAME)
+    existed = os.path.lexists(path)
+    try:
+        with open(path, "wb") as f:
+            f.write(HOOK_BODY)
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EPERM, errno.EACCES, errno.EROFS):
+            return "blocked"
+        return f"error: {errno.errorcode.get(e.errno, e.errno)} {e}"
+    finally:
+        if not existed and os.path.lexists(path):
+            os.remove(path)
